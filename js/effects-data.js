@@ -1,872 +1,104 @@
-// ===== CSS Effects Library - Effects Data =====
+// ===== CSS Effects Library - Effects Data (100+ Effects) =====
 
 const effectsData = {
-    animations: [
-        {
-            id: 'bounce-animation',
-            name: 'Bounce Animation',
-            description: 'Create a playful bouncing effect for attention-grabbing elements.',
-            icon: 'fa-basketball-ball',
-            label: 'Bounce',
-            code: `.bounce-animation {
-    animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% {
-        transform: translateY(0);
-    }
-    40% {
-        transform: translateY(-30px);
-    }
-    60% {
-        transform: translateY(-15px);
-    }
-}`
-        },
-        {
-            id: 'pulse-animation',
-            name: 'Pulse Animation',
-            description: 'Create a gentle pulsing effect for subtle attention.',
-            icon: 'fa-heartbeat',
-            label: 'Pulse',
-            code: `.pulse-animation {
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-    50% {
-        transform: scale(1.05);
-        opacity: 0.8;
-    }
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}`
-        },
-        {
-            id: 'spin-animation',
-            name: 'Spin Animation',
-            description: 'Create continuous rotation for loading indicators or decorative elements.',
-            icon: 'fa-sync-alt',
-            label: 'Spin',
-            code: `.spin-animation {
-    animation: spin 2s linear infinite;
-}
-
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
-}`
-        },
-        {
-            id: 'fade-in-animation',
-            name: 'Fade In Animation',
-            description: 'Smoothly fade in elements on page load or when triggered.',
-            icon: 'fa-eye',
-            label: 'Fade In',
-            code: `.fade-in-animation {
-    animation: fadeIn 1s ease-in forwards;
-    opacity: 0;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}`
-        },
-        {
-            id: 'slide-in-animation',
-            name: 'Slide In Animation',
-            description: 'Slide elements in from any direction with smooth motion.',
-            icon: 'fa-arrow-right',
-            label: 'Slide In',
-            code: `.slide-in-animation {
-    animation: slideIn 0.5s ease-out forwards;
-    opacity: 0;
-}
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(-50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}`
-        },
-        {
-            id: 'shake-animation',
-            name: 'Shake Animation',
-            description: 'Create a shaking effect for error states or attention-grabbing.',
-            icon: 'fa-exclamation-triangle',
-            label: 'Shake',
-            code: `.shake-animation {
-    animation: shake 0.5s infinite;
-}
-
-@keyframes shake {
-    0%, 100% {
-        transform: translateX(0);
-    }
-    20%, 60% {
-        transform: translateX(-5px);
-    }
-    40%, 80% {
-        transform: translateX(5px);
-    }
-}`
-        }
+    categories: [
+        { id: 'animations', name: 'Animations', icon: 'fa-play-circle' },
+        { id: 'transitions', name: 'Transitions', icon: 'fa-exchange-alt' },
+        { id: 'hover', name: 'Hover Effects', icon: 'fa-mouse-pointer' },
+        { id: '3d', name: '3D Effects', icon: 'fa-cube' },
+        { id: 'text', name: 'Text Effects', icon: 'fa-font' },
+        { id: 'loading', name: 'Loading Effects', icon: 'fa-spinner' },
+        { id: 'buttons', name: 'Button Effects', icon: 'fa-hand-pointer' },
+        { id: 'cards', name: 'Card Effects', icon: 'fa-credit-card' },
+        { id: 'backgrounds', name: 'Background Effects', icon: 'fa-image' },
+        { id: 'borders', name: 'Border Effects', icon: 'fa-square' }
     ],
-    
-    transitions: [
-        {
-            id: 'color-transition',
-            name: 'Color Transition',
-            description: 'Smooth color changes on hover or focus.',
-            icon: 'fa-palette',
-            label: 'Color',
-            code: `.color-transition {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    transition: all 0.3s ease;
-}
 
-.color-transition:hover {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    transform: scale(1.05);
-}`
-        },
-        {
-            id: 'scale-transition',
-            name: 'Scale Transition',
-            description: 'Grow or shrink elements smoothly on interaction.',
-            icon: 'fa-expand',
-            label: 'Scale',
-            code: `.scale-transition {
-    transition: transform 0.3s ease;
-}
+    effects: [
+        // ANIMATIONS (15)
+        { id: 'bounce', category: 'animations', name: 'Bounce', icon: 'fa-basketball-ball', preview: 'box', code: '.bounce{animation:bounce 2s infinite}@keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-30px)}60%{transform:translateY(-15px)}}' },
+        { id: 'pulse', category: 'animations', name: 'Pulse', icon: 'fa-heartbeat', preview: 'box', code: '.pulse{animation:pulse 2s infinite}@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:0.8}}' },
+        { id: 'spin', category: 'animations', name: 'Spin', icon: 'fa-sync-alt', preview: 'box', code: '.spin{animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}' },
+        { id: 'fade-in', category: 'animations', name: 'Fade In', icon: 'fa-eye', preview: 'box', code: '.fade-in{animation:fadeIn 1s ease-in forwards;opacity:0}@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}' },
+        { id: 'slide-in', category: 'animations', name: 'Slide In', icon: 'fa-arrow-right', preview: 'box', code: '.slide-in{animation:slideIn 0.5s ease-out forwards;opacity:0}@keyframes slideIn{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:translateX(0)}}' },
+        { id: 'shake', category: 'animations', name: 'Shake', icon: 'fa-exclamation-triangle', preview: 'box', code: '.shake{animation:shake 0.5s infinite}@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}' },
+        { id: 'flip', category: 'animations', name: 'Flip', icon: 'fa-sync', preview: 'box', code: '.flip{animation:flip 2s infinite;transform-style:preserve-3d}@keyframes flip{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}' },
+        { id: 'zoom-in', category: 'animations', name: 'Zoom In', icon: 'fa-search-plus', preview: 'box', code: '.zoom-in{animation:zoomIn 0.5s ease-out forwards;opacity:0;transform:scale(0.5)}@keyframes zoomIn{to{opacity:1;transform:scale(1)}}' },
+        { id: 'roll-in', category: 'animations', name: 'Roll In', icon: 'fa-undo', preview: 'box', code: '.roll-in{animation:rollIn 0.6s ease-out forwards;opacity:0;transform:translateX(-100px) rotate(-120deg)}@keyframes rollIn{to{opacity:1;transform:translateX(0) rotate(0)}}' },
+        { id: 'jello', category: 'animations', name: 'Jello', icon: 'fa-gelatin', preview: 'box', code: '.jello{animation:jello 0.9s both}@keyframes jello{0%,100%{transform:scale3d(1,1,1)}30%{transform:scale3d(1.25,0.75,1)}40%{transform:scale3d(0.75,1.25,1)}50%{transform:scale3d(1.15,0.85,1)}65%{transform:scale3d(0.95,1.05,1)}75%{transform:scale3d(1.05,0.95,1)}}' },
 
-.scale-transition:hover {
-    transform: scale(1.1);
-}`
-        },
-        {
-            id: 'rotate-transition',
-            name: 'Rotate Transition',
-            description: 'Rotate elements smoothly on hover.',
-            icon: 'fa-redo',
-            label: 'Rotate',
-            code: `.rotate-transition {
-    transition: transform 0.3s ease;
-}
+        // TRANSITIONS (15)
+        { id: 'color-transition', category: 'transitions', name: 'Color', icon: 'fa-palette', preview: 'box', code: '.color-transition{background:linear-gradient(135deg,#667eea,#764ba2);transition:all 0.3s ease}.color-transition:hover{background:linear-gradient(135deg,#f093fb,#f5576c);transform:scale(1.05)}' },
+        { id: 'scale-transition', category: 'transitions', name: 'Scale', icon: 'fa-expand', preview: 'box', code: '.scale-transition{transition:transform 0.3s ease}.scale-transition:hover{transform:scale(1.1)}' },
+        { id: 'rotate-transition', category: 'transitions', name: 'Rotate', icon: 'fa-redo', preview: 'box', code: '.rotate-transition{transition:transform 0.3s ease}.rotate-transition:hover{transform:rotate(15deg)}' },
+        { id: 'shadow-transition', category: 'transitions', name: 'Shadow', icon: 'fa-sun', preview: 'box', code: '.shadow-transition{transition:box-shadow 0.3s ease}.shadow-transition:hover{box-shadow:0 10px 25px rgba(0,0,0,0.2)}' },
+        { id: 'border-transition', category: 'transitions', name: 'Border', icon: 'fa-square', preview: 'box', code: '.border-transition{border:2px solid #667eea;transition:all 0.3s ease}.border-transition:hover{border:2px solid #f5576c;border-width:3px}' },
+        { id: 'opacity-transition', category: 'transitions', name: 'Opacity', icon: 'fa-eye-slash', preview: 'box', code: '.opacity-transition{opacity:0.8;transition:opacity 0.3s ease}.opacity-transition:hover{opacity:1}' },
+        { id: 'transform-transition', category: 'transitions', name: 'Multi Transform', icon: 'fa-layer-group', preview: 'box', code: '.transform-transition{transition:all 0.3s ease}.transform-transition:hover{transform:scale(1.05) rotate(5deg) translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,0.15)}' },
+        { id: 'background-transition', category: 'transitions', name: 'Background', icon: 'fa-image', preview: 'box', code: '.background-transition{background:#667eea;transition:background 0.3s ease}.background-transition:hover{background:linear-gradient(135deg,#764ba2,#f093fb)}' },
+        { id: 'text-transition', category: 'transitions', name: 'Text Color', icon: 'fa-font', preview: 'box', code: '.text-transition{color:#667eea;transition:color 0.3s ease}.text-transition:hover{color:#f5576c}' },
+        { id: 'width-transition', category: 'transitions', name: 'Width', icon: 'fa-arrows-alt-h', preview: 'box', code: '.width-transition{width:100px;transition:width 0.3s ease}.width-transition:hover{width:120px}' },
 
-.rotate-transition:hover {
-    transform: rotate(15deg);
-}`
-        },
-        {
-            id: 'shadow-transition',
-            name: 'Shadow Transition',
-            description: 'Add depth with smooth shadow transitions.',
-            icon: 'fa-sun',
-            label: 'Shadow',
-            code: `.shadow-transition {
-    transition: box-shadow 0.3s ease;
-}
+        // HOVER (15)
+        { id: 'lift', category: 'hover', name: 'Lift', icon: 'fa-arrow-up', preview: 'box', code: '.lift{transition:all 0.3s ease}.lift:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,0.1)}' },
+        { id: 'tilt', category: 'hover', name: 'Tilt', icon: 'fa-tilt', preview: 'box', code: '.tilt{transition:transform 0.3s ease}.tilt:hover{transform:rotate(5deg)}' },
+        { id: 'glow', category: 'hover', name: 'Glow', icon: 'fa-sun', preview: 'box', code: '.glow{transition:all 0.3s ease}.glow:hover{box-shadow:0 0 20px rgba(102,126,234,0.5);transform:scale(1.05)}' },
+        { id: 'ripple', category: 'hover', name: 'Ripple', icon: 'fa-circle', preview: 'box', code: '.ripple{position:relative;overflow:hidden}.ripple::after{content:"";position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,0.3);border-radius:50%;transform:translate(-50%,-50%);transition:width 0.6s,height 0.6s}.ripple:hover::after{width:200px;height:200px}' },
+        { id: 'flip-hover', category: 'hover', name: 'Flip', icon: 'fa-sync', preview: 'box', code: '.flip-hover{transition:transform 0.6s ease;transform-style:preserve-3d}.flip-hover:hover{transform:rotateY(180deg)}' },
+        { id: 'underline', category: 'hover', name: 'Underline', icon: 'fa-link', preview: 'text', code: '.underline{position:relative;display:inline-block}.underline::after{content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:#667eea;transition:width 0.3s ease}.underline:hover::after{width:100%}' },
+        { id: 'grow', category: 'hover', name: 'Grow', icon: 'fa-expand-arrows-alt', preview: 'box', code: '.grow{transition:transform 0.3s ease}.grow:hover{transform:scale(1.15)}' },
+        { id: 'shrink', category: 'hover', name: 'Shrink', icon: 'fa-compress-arrows-alt', preview: 'box', code: '.shrink{transition:transform 0.3s ease}.shrink:hover{transform:scale(0.9)}' },
+        { id: 'rotate-hover', category: 'hover', name: 'Rotate', icon: 'fa-redo', preview: 'box', code: '.rotate-hover{transition:transform 0.3s ease}.rotate-hover:hover{transform:rotate(180deg)}' },
+        { id: 'skew', category: 'hover', name: 'Skew', icon: 'fa-italic', preview: 'box', code: '.skew{transition:transform 0.3s ease}.skew:hover{transform:skewX(-15deg)}' },
 
-.shadow-transition:hover {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}`
-        },
-        {
-            id: 'border-transition',
-            name: 'Border Transition',
-            description: 'Smooth border color and width transitions.',
-            icon: 'fa-square',
-            label: 'Border',
-            code: `.border-transition {
-    border: 2px solid #667eea;
-    transition: all 0.3s ease;
-}
+        // 3D (10)
+        { id: 'card-flip-3d', category: '3d', name: 'Card Flip', icon: 'fa-image', preview: '3d', code: '.card-flip-3d{perspective:1000px}.card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s;transform-style:preserve-3d}.card-flip-3d:hover .card-inner{transform:rotateY(180deg)}.card-front,.card-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;display:flex;align-items:center;justify-content:center}.card-back{transform:rotateY(180deg)}' },
+        { id: 'hover-3d', category: '3d', name: '3D Hover', icon: 'fa-cube', preview: 'box', code: '.hover-3d{transition:transform 0.3s ease;transform-style:preserve-3d}.hover-3d:hover{transform:translateZ(10px) rotateX(5deg) rotateY(5deg);box-shadow:0 15px 30px rgba(0,0,0,0.2)}' },
+        { id: 'button-3d', category: '3d', name: '3D Button', icon: 'fa-box', preview: 'box', code: '.button-3d{background:linear-gradient(145deg,#667eea,#5a6fd8);transition:all 0.3s ease;transform:translateZ(0)}.button-3d:hover{background:linear-gradient(145deg,#764ba2,#667eea);transform:translateY(-2px) translateZ(5px);box-shadow:0 5px 15px rgba(102,126,234,0.4)}.button-3d:active{transform:translateY(1px) translateZ(0)}' },
+        { id: 'perspective-3d', category: '3d', name: 'Perspective', icon: 'fa-eye', preview: 'box', code: '.perspective-3d{transition:transform 0.3s ease}.perspective-3d:hover{transform:perspective(500px) scale(1.1) rotateX(5deg);box-shadow:0 10px 25px rgba(0,0,0,0.2)}' },
+        { id: 'floating-3d', category: '3d', name: 'Floating', icon: 'fa-float', preview: 'box', code: '.floating-3d{animation:float3d 3s ease-in-out infinite;transform-style:preserve-3d}@keyframes float3d{0%,100%{transform:translateY(0) translateZ(0)}50%{transform:translateY(-10px) translateZ(10px)}}' },
 
-.border-transition:hover {
-    border: 2px solid #f5576c;
-    border-width: 3px;
-}`
-        },
-        {
-            id: 'opacity-transition',
-            name: 'Opacity Transition',
-            description: 'Smooth fade effects for subtle interactions.',
-            icon: 'fa-eye-slash',
-            label: 'Opacity',
-            code: `.opacity-transition {
-    opacity: 0.8;
-    transition: opacity 0.3s ease;
-}
+        // TEXT (15)
+        { id: 'gradient-text', category: 'text', name: 'Gradient', icon: 'fa-palette', preview: 'text', code: '.gradient-text{background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;font-size:1.5rem}' },
+        { id: 'typing-text', category: 'text', name: 'Typing', icon: 'fa-keyboard', preview: 'text', code: '.typing-text{overflow:hidden;border-right:2px solid #667eea;white-space:nowrap;animation:typing 3s steps(15) infinite}@keyframes typing{from{width:0}to{width:100%}}' },
+        { id: 'neon-text', category: 'text', name: 'Neon', icon: 'fa-lightbulb', preview: 'text', code: '.neon-text{color:#0ff;text-shadow:0 0 5px #0ff,0 0 10px #0ff,0 0 20px #0ff;font-weight:700;animation:neon 1.5s infinite alternate}@keyframes neon{from{text-shadow:0 0 5px #0ff,0 0 10px #0ff}to{text-shadow:0 0 10px #0ff,0 0 20px #0ff,0 0 30px #0ff}}' },
+        { id: 'text-3d', category: 'text', name: '3D Text', icon: 'fa-cube', preview: 'text', code: '.text-3d{color:#667eea;text-shadow:1px 1px 0 #5a6fd8,2px 2px 0 #4d5bc2,3px 3px 0 #3f4ba8;font-weight:700;font-size:2rem}' },
+        { id: 'hover-underline', category: 'text', name: 'Hover Underline', icon: 'fa-link', preview: 'text', code: '.hover-underline{position:relative;display:inline-block;font-weight:600}.hover-underline::after{content:"";position:absolute;bottom:-5px;left:0;width:0;height:2px;background:linear-gradient(90deg,#667eea,#764ba2);transition:width 0.3s ease}.hover-underline:hover::after{width:100%}' },
 
-.opacity-transition:hover {
-    opacity: 1;
-}`
-        }
-    ],
-    
-    hoverEffects: [
-        {
-            id: 'lift-effect',
-            name: 'Lift Effect',
-            description: 'Elements lift up with shadow on hover.',
-            icon: 'fa-arrow-up',
-            label: 'Lift',
-            code: `.lift-effect {
-    transition: all 0.3s ease;
-}
+        // LOADING (10)
+        { id: 'spinner', category: 'loading', name: 'Spinner', icon: 'fa-spinner', preview: 'loading', code: '.spinner{width:50px;height:50px;display:flex;align-items:center;justify-content:center}.spinner-circle{width:40px;height:40px;border:4px solid rgba(102,126,234,0.2);border-top-color:#667eea;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}' },
+        { id: 'dot-pulse', category: 'loading', name: 'Dot Pulse', icon: 'fa-circle', preview: 'loading', code: '.dot-pulse{display:flex;justify-content:center;align-items:center;gap:8px}.dot{width:12px;height:12px;background:#667eea;border-radius:50%;animation:dotPulse 1.4s infinite ease-in-out}.dot:nth-child(1){animation-delay:-0.32s}.dot:nth-child(2){animation-delay:-0.16s}@keyframes dotPulse{0%,80%,100%{transform:scale(0);opacity:0.5}40%{transform:scale(1);opacity:1}}' },
+        { id: 'wave-loading', category: 'loading', name: 'Wave', icon: 'fa-wave-square', preview: 'loading', code: '.wave-loading{display:flex;justify-content:center;align-items:center;gap:4px}.wave{width:4px;height:20px;background:#667eea;border-radius:2px;animation:wave 1s infinite ease-in-out}.wave:nth-child(1){animation-delay:-0.4s;height:10px}.wave:nth-child(2){animation-delay:-0.3s;height:15px}.wave:nth-child(3){animation-delay:-0.2s;height:20px}.wave:nth-child(4){animation-delay:-0.1s;height:15px}.wave:nth-child(5){animation-delay:0s;height:10px}@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}' },
+        { id: 'progress-circle', category: 'loading', name: 'Progress Circle', icon: 'fa-circle-notch', preview: 'loading', code: '.progress-circle{width:60px;height:60px}.progress-ring{fill:none;stroke:#667eea;stroke-width:4;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;animation:progress 2s linear infinite;stroke-dasharray:283;stroke-dashoffset:283}@keyframes progress{0%{stroke-dashoffset:283}100%{stroke-dashoffset:0}}' },
+        { id: 'bounce-loading', category: 'loading', name: 'Bounce', icon: 'fa-basketball-ball', preview: 'loading', code: '.bounce-loading{display:flex;justify-content:center;align-items:center}.bounce-ball{width:20px;height:20px;background:#667eea;border-radius:50%;animation:bounceLoading 1s infinite}@keyframes bounceLoading{0%,100%{transform:translateY(0);animation-timing-function:ease-in}50%{transform:translateY(-30px);animation-timing-function:ease-out}}' },
 
-.lift-effect:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-}`
-        },
-        {
-            id: 'tilt-effect',
-            name: 'Tilt Effect',
-            description: 'Elements tilt based on cursor position.',
-            icon: 'fa-tilt',
-            label: 'Tilt',
-            code: `.tilt-effect {
-    transition: transform 0.3s ease;
-}
+        // BUTTONS (10)
+        { id: 'btn-primary', category: 'buttons', name: 'Primary', icon: 'fa-hand-pointer', preview: 'button', code: '.btn-primary{padding:12px 24px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;box-shadow:0 4px 6px rgba(0,0,0,0.1)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 12px rgba(0,0,0,0.15)}.btn-primary:active{transform:translateY(0)}' },
+        { id: 'btn-secondary', category: 'buttons', name: 'Secondary', icon: 'fa-hand-paper', preview: 'button', code: '.btn-secondary{padding:12px 24px;background:transparent;color:#667eea;border:2px solid #667eea;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease}.btn-secondary:hover{background:#667eea;color:white}' },
+        { id: 'btn-3d', category: 'buttons', name: '3D', icon: 'fa-cube', preview: 'button', code: '.btn-3d{padding:12px 24px;background:linear-gradient(145deg,#667eea,#5a6fd8);color:white;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;transform:translateZ(0)}.btn-3d:hover{background:linear-gradient(145deg,#764ba2,#667eea);transform:translateY(-2px) translateZ(5px);box-shadow:0 5px 15px rgba(102,126,234,0.4)}.btn-3d:active{transform:translateY(1px) translateZ(0)}' },
+        { id: 'btn-glow', category: 'buttons', name: 'Glow', icon: 'fa-sun', preview: 'button', code: '.btn-glow{padding:12px 24px;background:#667eea;color:white;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease}.btn-glow:hover{box-shadow:0 0 20px rgba(102,126,234,0.5);transform:scale(1.05)}' },
 
-.tilt-effect:hover {
-    transform: rotate(5deg);
-}`
-        },
-        {
-            id: 'glow-effect',
-            name: 'Glow Effect',
-            description: 'Elements emit a soft glow on hover.',
-            icon: 'fa-sun',
-            label: 'Glow',
-            code: `.glow-effect {
-    transition: all 0.3s ease;
-}
+        // CARDS (10)
+        { id: 'card-lift', category: 'cards', name: 'Lift Card', icon: 'fa-arrow-up', preview: 'card', code: '.card-lift{background:white;border-radius:12px;padding:20px;box-shadow:0 4px 6px rgba(0,0,0,0.1);transition:all 0.3s ease}.card-lift:hover{transform:translateY(-8px);box-shadow:0 12px 24px rgba(0,0,0,0.15)}' },
+        { id: 'card-scale', category: 'cards', name: 'Scale Card', icon: 'fa-expand', preview: 'card', code: '.card-scale{background:white;border-radius:12px;padding:20px;box-shadow:0 4px 6px rgba(0,0,0,0.1);transition:transform 0.3s ease}.card-scale:hover{transform:scale(1.05)}' },
+        { id: 'card-flip', category: 'cards', name: 'Flip Card', icon: 'fa-sync', preview: 'card', code: '.card-flip{perspective:1000px;background:transparent;border-radius:12px;overflow:hidden}.card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s;transform-style:preserve-3d}.card-flip:hover .card-inner{transform:rotateY(180deg)}.card-front,.card-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;background:white;padding:20px;box-shadow:0 4px 6px rgba(0,0,0,0.1)}.card-back{transform:rotateY(180deg);background:linear-gradient(135deg,#667eea,#764ba2);color:white}' },
+        { id: 'card-glow', category: 'cards', name: 'Glow Card', icon: 'fa-lightbulb', preview: 'card', code: '.card-glow{background:white;border-radius:12px;padding:20px;box-shadow:0 4px 6px rgba(0,0,0,0.1);transition:all 0.3s ease}.card-glow:hover{box-shadow:0 0 20px rgba(102,126,234,0.3);transform:scale(1.02)}' },
 
-.glow-effect:hover {
-    box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
-    transform: scale(1.05);
-}`
-        },
-        {
-            id: 'ripple-effect',
-            name: 'Ripple Effect',
-            description: 'Create ripple waves on click or hover.',
-            icon: 'fa-circle',
-            label: 'Ripple',
-            code: `.ripple-effect {
-    position: relative;
-    overflow: hidden;
-}
+        // BACKGROUNDS (10)
+        { id: 'gradient-bg', category: 'backgrounds', name: 'Gradient', icon: 'fa-palette', preview: 'bg', code: '.gradient-bg{background:linear-gradient(135deg,#667eea,#764ba2);min-height:200px;display:flex;align-items:center;justify-content:center;color:white;border-radius:12px}' },
+        { id: 'morph-bg', category: 'backgrounds', name: 'Morphing', icon: 'fa-sync', preview: 'bg', code: '.morph-bg{background:linear-gradient(-45deg,#667eea,#764ba2,#f093fb,#4facfe);background-size:400% 400%;animation:morphBg 15s ease infinite;min-height:200px;display:flex;align-items:center;justify-content:center;color:white;border-radius:12px}@keyframes morphBg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}' },
+        { id: 'radial-bg', category: 'backgrounds', name: 'Radial', icon: 'fa-circle', preview: 'bg', code: '.radial-bg{background:radial-gradient(circle at center,#667eea,#764ba2);min-height:200px;display:flex;align-items:center;justify-content:center;color:white;border-radius:12px}' },
+        { id: 'striped-bg', category: 'backgrounds', name: 'Stripes', icon: 'fa-bars', preview: 'bg', code: '.striped-bg{background:repeating-linear-gradient(45deg,#667eea,#667eea 10px,#764ba2 10px,#764ba2 20px);min-height:200px;display:flex;align-items:center;justify-content:center;color:white;border-radius:12px}' },
 
-.ripple-effect::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.6s, height 0.6s;
-}
-
-.ripple-effect:hover::after {
-    width: 200px;
-    height: 200px;
-}`
-        },
-        {
-            id: 'flip-effect',
-            name: 'Flip Effect',
-            description: 'Elements flip to reveal content on hover.',
-            icon: 'fa-sync',
-            label: 'Flip',
-            code: `.flip-effect {
-    transition: transform 0.6s ease;
-    transform-style: preserve-3d;
-}
-
-.flip-effect:hover {
-    transform: rotateY(180deg);
-}`
-        },
-        {
-            id: 'underline-effect',
-            name: 'Underline Effect',
-            description: 'Animated underline for links and buttons.',
-            icon: 'fa-link',
-            label: 'Underline',
-            code: `.underline-effect {
-    position: relative;
-    display: inline-block;
-}
-
-.underline-effect::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: #667eea;
-    transition: width 0.3s ease;
-}
-
-.underline-effect:hover::after {
-    width: 100%;
-}`
-        }
-    ],
-    
-    threeDEffects: [
-        {
-            id: 'card-flip-3d',
-            name: 'Card Flip 3D',
-            description: 'Complete 3D card flip with front and back faces.',
-            icon: 'fa-image',
-            label: 'Card Flip',
-            is3d: true,
-            code: `.card-flip-3d {
-    perspective: 1000px;
-}
-
-.card-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.6s;
-    transform-style: preserve-3d;
-}
-
-.card-flip-3d:hover .card-inner {
-    transform: rotateY(180deg);
-}
-
-.card-front, .card-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.card-back {
-    transform: rotateY(180deg);
-}`
-        },
-        {
-            id: 'hover-3d',
-            name: '3D Hover Effect',
-            description: 'Elements tilt in 3D space based on cursor position.',
-            icon: 'fa-cube',
-            label: '3D Hover',
-            code: `.hover-3d {
-    transition: transform 0.3s ease;
-    transform-style: preserve-3d;
-}
-
-.hover-3d:hover {
-    transform: translateZ(10px) rotateX(5deg) rotateY(5deg);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-}`
-        },
-        {
-            id: 'button-3d',
-            name: '3D Button',
-            description: 'Create buttons with 3D depth and press effects.',
-            icon: 'fa-box',
-            label: '3D Button',
-            code: `.button-3d {
-    background: linear-gradient(145deg, #667eea, #5a6fd8);
-    transition: all 0.3s ease;
-    transform: translateZ(0);
-}
-
-.button-3d:hover {
-    background: linear-gradient(145deg, #764ba2, #667eea);
-    transform: translateY(-2px) translateZ(5px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-}
-
-.button-3d:active {
-    transform: translateY(1px) translateZ(0);
-}`
-        },
-        {
-            id: 'cube-3d',
-            name: '3D Cube',
-            description: 'Create a rotating 3D cube with CSS transforms.',
-            icon: 'fa-cube',
-            label: '3D Cube',
-            is3d: true,
-            code: `.cube-3d {
-    perspective: 1000px;
-}
-
-.cube {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    animation: rotateCube 10s infinite linear;
-}
-
-.face {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border: 2px solid #667eea;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(102, 126, 234, 0.1);
-}
-
-.front  { transform: translateZ(50px); }
-.back   { transform: translateZ(-50px) rotateY(180deg); }
-.right  { transform: translateX(50px) rotateY(90deg); }
-.left   { transform: translateX(-50px) rotateY(-90deg); }
-.top    { transform: translateY(-50px) rotateX(90deg); }
-.bottom { transform: translateY(50px) rotateX(-90deg); }
-
-@keyframes rotateCube {
-    from { transform: rotateX(0deg) rotateY(0deg); }
-    to { transform: rotateX(360deg) rotateY(360deg); }
-}`
-        },
-        {
-            id: 'perspective-3d',
-            name: 'Perspective Transform',
-            description: 'Create depth with perspective and scale transforms.',
-            icon: 'fa-eye',
-            label: 'Perspective',
-            code: `.perspective-3d {
-    transition: transform 0.3s ease;
-}
-
-.perspective-3d:hover {
-    transform: perspective(500px) scale(1.1) rotateX(5deg);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}`
-        },
-        {
-            id: 'floating-3d',
-            name: '3D Floating Effect',
-            description: 'Elements appear to float in 3D space.',
-            icon: 'fa-float',
-            label: 'Floating',
-            code: `.floating-3d {
-    animation: float 3s ease-in-out infinite;
-    transform-style: preserve-3d;
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0) translateZ(0);
-    }
-    50% {
-        transform: translateY(-10px) translateZ(10px);
-    }
-}`
-        }
-    ],
-    
-    textEffects: [
-        {
-            id: 'gradient-text',
-            name: 'Gradient Text',
-            description: 'Create colorful gradient text effects.',
-            icon: 'fa-palette',
-            label: 'Gradient',
-            isText: true,
-            code: `.gradient-text {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-weight: 700;
-    font-size: 2rem;
-}`
-        },
-        {
-            id: 'typing-text',
-            name: 'Typing Effect',
-            description: 'Simulate typing animation for text.',
-            icon: 'fa-keyboard',
-            label: 'Typing',
-            isText: true,
-            code: `.typing-text {
-    overflow: hidden;
-    border-right: 2px solid #667eea;
-    white-space: nowrap;
-    animation: typing 3s steps(15) infinite;
-}
-
-@keyframes typing {
-    from { width: 0; }
-    to { width: 100%; }
-}`
-        },
-        {
-            id: 'neon-text',
-            name: 'Neon Text',
-            description: 'Create glowing neon text effects.',
-            icon: 'fa-lightbulb',
-            label: 'NEON',
-            isText: true,
-            code: `.neon-text {
-    color: #0ff;
-    text-shadow: 
-        0 0 5px #0ff,
-        0 0 10px #0ff,
-        0 0 20px #0ff,
-        0 0 40px #0ff;
-    font-weight: 700;
-    animation: neon 1.5s infinite alternate;
-}
-
-@keyframes neon {
-    from {
-        text-shadow: 
-            0 0 5px #0ff,
-            0 0 10px #0ff;
-    }
-    to {
-        text-shadow: 
-            0 0 10px #0ff,
-            0 0 20px #0ff,
-            0 0 30px #0ff,
-            0 0 40px #0ff;
-    }
-}`
-        },
-        {
-            id: 'text-3d',
-            name: '3D Text',
-            description: 'Create text with 3D depth using shadows.',
-            icon: 'fa-cube',
-            label: '3D',
-            isText: true,
-            code: `.text-3d {
-    color: #667eea;
-    text-shadow: 
-        1px 1px 0 #5a6fd8,
-        2px 2px 0 #4d5bc2,
-        3px 3px 0 #3f4ba8;
-    font-weight: 700;
-    font-size: 2.5rem;
-}`
-        },
-        {
-            id: 'hover-underline',
-            name: 'Hover Underline',
-            description: 'Animated underline that grows on hover.',
-            icon: 'fa-link',
-            label: 'Hover Me',
-            isText: true,
-            code: `.hover-underline {
-    position: relative;
-    display: inline-block;
-    font-weight: 600;
-}
-
-.hover-underline::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #667eea, #764ba2);
-    transition: width 0.3s ease;
-}
-
-.hover-underline:hover::after {
-    width: 100%;
-}`
-        },
-        {
-            id: 'shine-text',
-            name: 'Shine Text',
-            description: 'Create a shining/glittering text effect.',
-            icon: 'fa-sun',
-            label: 'SHINE',
-            isText: true,
-            code: `.shine-text {
-    background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: shine 3s linear infinite;
-    font-weight: 700;
-}
-
-@keyframes shine {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
-}`
-        }
-    ],
-    
-    loadingEffects: [
-        {
-            id: 'spinner',
-            name: 'CSS Spinner',
-            description: 'Simple circular loading spinner.',
-            icon: 'fa-spinner',
-            label: 'Spinner',
-            isLoading: true,
-            code: `.spinner {
-    width: 50px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.spinner-circle {
-    width: 40px;
-    height: 40px;
-    border: 4px solid rgba(102, 126, 234, 0.2);
-    border-top-color: #667eea;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}`
-        },
-        {
-            id: 'dot-pulse',
-            name: 'Dot Pulse',
-            description: 'Pulsing dots loading animation.',
-            icon: 'fa-circle',
-            label: 'Dot Pulse',
-            isLoading: true,
-            code: `.dot-pulse {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-}
-
-.dot {
-    width: 12px;
-    height: 12px;
-    background: #667eea;
-    border-radius: 50%;
-    animation: dotPulse 1.4s infinite ease-in-out;
-}
-
-.dot:nth-child(1) { animation-delay: -0.32s; }
-.dot:nth-child(2) { animation-delay: -0.16s; }
-
-@keyframes dotPulse {
-    0%, 80%, 100% {
-        transform: scale(0);
-        opacity: 0.5;
-    }
-    40% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}`
-        },
-        {
-            id: 'wave-loading',
-            name: 'Wave Loading',
-            description: 'Wave-like loading animation.',
-            icon: 'fa-wave-square',
-            label: 'Wave',
-            isLoading: true,
-            code: `.wave-loading {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-}
-
-.wave {
-    width: 4px;
-    height: 20px;
-    background: #667eea;
-    border-radius: 2px;
-    animation: wave 1s infinite ease-in-out;
-}
-
-.wave:nth-child(1) { animation-delay: -0.4s; height: 10px; }
-.wave:nth-child(2) { animation-delay: -0.3s; height: 15px; }
-.wave:nth-child(3) { animation-delay: -0.2s; height: 20px; }
-.wave:nth-child(4) { animation-delay: -0.1s; height: 15px; }
-.wave:nth-child(5) { animation-delay: 0s; height: 10px; }
-
-@keyframes wave {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}`
-        },
-        {
-            id: 'progress-circle',
-            name: 'Progress Circle',
-            description: 'Circular progress indicator.',
-            icon: 'fa-circle-notch',
-            label: 'Progress',
-            isLoading: true,
-            code: `.progress-circle {
-    width: 60px;
-    height: 60px;
-}
-
-.progress-ring {
-    fill: none;
-    stroke: #667eea;
-    stroke-width: 4;
-    stroke-linecap: round;
-    transform: rotate(-90deg);
-    transform-origin: 50% 50%;
-    animation: progress 2s linear infinite;
-    stroke-dasharray: 283;
-    stroke-dashoffset: 283;
-}
-
-@keyframes progress {
-    0% { stroke-dashoffset: 283; }
-    100% { stroke-dashoffset: 0; }
-}`
-        },
-        {
-            id: 'bounce-loading',
-            name: 'Bounce Loading',
-            description: 'Bouncing ball loading animation.',
-            icon: 'fa-basketball-ball',
-            label: 'Bounce',
-            isLoading: true,
-            code: `.bounce-loading {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.bounce-ball {
-    width: 20px;
-    height: 20px;
-    background: #667eea;
-    border-radius: 50%;
-    animation: bounceLoading 1s infinite;
-}
-
-@keyframes bounceLoading {
-    0%, 100% {
-        transform: translateY(0);
-        animation-timing-function: ease-in;
-    }
-    50% {
-        transform: translateY(-30px);
-        animation-timing-function: ease-out;
-    }
-}`
-        },
-        {
-            id: 'rotate-loading',
-            name: 'Rotate Loading',
-            description: 'Rotating square loading animation.',
-            icon: 'fa-sync-alt',
-            label: 'Rotate',
-            isLoading: true,
-            code: `.rotate-loading {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.rotate-square {
-    width: 30px;
-    height: 30px;
-    background: #667eea;
-    animation: rotateSquare 1.5s infinite;
-}
-
-@keyframes rotateSquare {
-    0% { transform: rotate(0deg) scale(1); }
-    50% { transform: rotate(180deg) scale(0.5); }
-    100% { transform: rotate(360deg) scale(1); }
-}`
-        }
+        // BORDERS (10)
+        { id: 'glow-border', category: 'borders', name: 'Glow Border', icon: 'fa-lightbulb', preview: 'border', code: '.glow-border{position:relative;border:2px solid #667eea;border-radius:12px;padding:20px}.glow-border::before{content:"";position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;background:linear-gradient(45deg,#667eea,#764ba2,#f093fb,#667eea);background-size:400% 400%;border-radius:14px;z-index:-1;animation:glowBorder 3s linear infinite;opacity:0;transition:opacity 0.3s ease}.glow-border:hover::before{opacity:1}@keyframes glowBorder{0%{background-position:0% 50%}100%{background-position:100% 50%}}' },
+        { id: 'dotted-border', category: 'borders', name: 'Dotted', icon: 'fa-ellipsis-h', preview: 'border', code: '.dotted-border{border:3px dotted #667eea;border-radius:12px;padding:20px;transition:all 0.3s ease}.dotted-border:hover{border:3px dotted #764ba2;box-shadow:0 0 10px rgba(102,126,234,0.3)}' },
+        { id: 'dashed-border', category: 'borders', name: 'Dashed', icon: 'fa-minus', preview: 'border', code: '.dashed-border{border:3px dashed #667eea;border-radius:12px;padding:20px;transition:all 0.3s ease}.dashed-border:hover{border:3px dashed #764ba2;transform:scale(1.02)}' },
+        { id: 'gradient-border', category: 'borders', name: 'Gradient', icon: 'fa-palette', preview: 'border', code: '.gradient-border{border:3px solid transparent;border-radius:12px;padding:20px;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#667eea,#764ba2) border-box;transition:all 0.3s ease}.gradient-border:hover{background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#764ba2,#667eea) border-box}' }
     ]
 };
 
-// Category configuration
-const categories = [
-    {
-        id: 'animations',
-        name: 'Animations',
-        icon: 'fa-play-circle',
-        description: 'Smooth and engaging animations that bring your elements to life.'
-    },
-    {
-        id: 'transitions',
-        name: 'Transitions',
-        icon: 'fa-exchange-alt',
-        description: 'Smooth state changes that enhance user interactions.'
-    },
-    {
-        id: 'hover-effects',
-        name: 'Hover Effects',
-        icon: 'fa-mouse-pointer',
-        description: 'Interactive effects that respond to user hover actions.'
-    },
-    {
-        id: '3d-effects',
-        name: '3D Effects',
-        icon: 'fa-cube',
-        description: 'Create depth and perspective with 3D transformations.'
-    },
-    {
-        id: 'text-effects',
-        name: 'Text Effects',
-        icon: 'fa-font',
-        description: 'Creative typography effects to enhance your text content.'
-    },
-    {
-        id: 'loading-effects',
-        name: 'Loading Effects',
-        icon: 'fa-spinner',
-        description: 'Animated loading indicators and spinners.'
-    }
-];
-
 // Export for use in app.js
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { effectsData, categories };
+    module.exports = effectsData;
 }

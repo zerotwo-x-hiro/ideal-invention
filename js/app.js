@@ -1,154 +1,385 @@
 // ===== CSS Effects Library - Main Application =====
 
 // DOM Elements
-const navLinks = document.querySelectorAll('.nav-link');
-const themeToggle = document.querySelector('.theme-toggle');
-const searchInput = document.getElementById('search-input');
-const searchBtn = document.getElementById('search-btn');
-const filterChips = document.querySelectorAll('.chip');
+const themeToggle = document.getElementById('themeToggle');
+const searchIcon = document.getElementById('searchIcon');
+const closeSearch = document.getElementById('closeSearch');
+const searchOverlay = document.getElementById('searchOverlay');
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const closeModal = document.getElementById('closeModal');
+const effectModal = document.getElementById('effectModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalPreview = document.getElementById('modalPreview');
+const modalDescription = document.getElementById('modalDescription');
+const modalCode = document.getElementById('modalCode');
+const copyModalCode = document.getElementById('copyModalCode');
 const toast = document.getElementById('toast');
-const dynamicContent = document.getElementById('dynamic-content');
+const toastMessage = document.getElementById('toastMessage');
+const categoriesContainer = document.getElementById('categories-container');
+const filterChips = document.getElementById('filterChips');
+const randomEffectBtn = document.getElementById('randomEffectBtn');
 
 // State
 let currentFilter = 'all';
 let currentSearch = '';
+let allEffects = [];
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
-    initNavigation();
     initSearch();
     initFilters();
-    initCodeActions();
-    initScrollAnimations();
-    loadDynamicContent();
+    initModals();
+    initRandomEffect();
+    renderCategories();
+    renderFilterChips();
+    
+    // Add smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
 });
 
 // ===== Theme =====
 function initTheme() {
-    // Check for saved theme preference
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {
         document.body.classList.add('dark-mode');
         themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
     }
 
-    // Toggle theme
     themeToggle.addEventListener('click', () => {
         document.body.classList.toggle('dark-mode');
         const isDark = document.body.classList.contains('dark-mode');
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
         themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-    });
-}
-
-// ===== Navigation =====
-function initNavigation() {
-    // Smooth scroll for navigation links
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const targetId = link.getAttribute('href').substring(1);
-            const targetSection = document.getElementById(targetId);
-            
-            if (targetSection) {
-                targetSection.scrollIntoView({ behavior: 'smooth' });
-                updateActiveNavLink(targetId);
-            }
-        });
-    });
-
-    // Update active nav link on scroll
-    window.addEventListener('scroll', () => {
-        const sections = document.querySelectorAll('section[id]');
-        let currentSection = '';
-
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 100;
-            const sectionHeight = section.offsetHeight;
-            
-            if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-                currentSection = section.getAttribute('id');
-            }
-        });
-
-        if (currentSection) {
-            updateActiveNavLink(currentSection);
-        }
-    });
-}
-
-function updateActiveNavLink(sectionId) {
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${sectionId}`) {
-            link.classList.add('active');
-        }
+        showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
     });
 }
 
 // ===== Search =====
 function initSearch() {
-    searchBtn.addEventListener('click', performSearch);
-    searchInput.addEventListener('keyup', (e) => {
-        if (e.key === 'Enter') {
-            performSearch();
+    searchIcon.addEventListener('click', () => {
+        searchOverlay.classList.add('active');
+        searchInput.focus();
+    });
+
+    closeSearch.addEventListener('click', () => {
+        searchOverlay.classList.remove('active');
+        searchInput.value = '';
+        currentSearch = '';
+        filterAndDisplayEffects();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+        currentSearch = e.target.value.toLowerCase().trim();
+        filterAndDisplayEffects();
+        
+        if (currentSearch.length > 0) {
+            searchResults.innerHTML = '';
+            const matches = allEffects.filter(effect => 
+                effect.name.toLowerCase().includes(currentSearch) ||
+                effect.category.toLowerCase().includes(currentSearch)
+            );
+            
+            if (matches.length > 0) {
+                matches.slice(0, 5).forEach(effect => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.innerHTML = `
+                        <i class="fas ${effect.icon}"></i>
+                        <span>${effect.name}</span>
+                        <span class="result-category">${effect.category}</span>
+                    `;
+                    resultItem.addEventListener('click', () => {
+                        showEffectModal(effect);
+                        searchOverlay.classList.remove('active');
+                        searchInput.value = '';
+                        currentSearch = '';
+                    });
+                    searchResults.appendChild(resultItem);
+                });
+            } else {
+                searchResults.innerHTML = '<div class="no-results">No effects found</div>';
+            }
+        } else {
+            searchResults.innerHTML = '';
+        }
+    });
+
+    // Close search on outside click
+    searchOverlay.addEventListener('click', (e) => {
+        if (e.target === searchOverlay) {
+            searchOverlay.classList.remove('active');
+            searchInput.value = '';
+            currentSearch = '';
+            filterAndDisplayEffects();
+        }
+    });
+
+    // Close on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            searchOverlay.classList.remove('active');
+            effectModal.classList.remove('active');
+            searchInput.value = '';
+            currentSearch = '';
+            filterAndDisplayEffects();
         }
     });
 }
 
-function performSearch() {
-    currentSearch = searchInput.value.toLowerCase().trim();
-    filterAndDisplayEffects();
-}
-
 // ===== Filters =====
 function initFilters() {
-    filterChips.forEach(chip => {
+    // Will be populated by renderFilterChips
+}
+
+function renderFilterChips() {
+    filterChips.innerHTML = '';
+    
+    // Add "All Effects" chip
+    const allChip = document.createElement('button');
+    allChip.className = `chip ${currentFilter === 'all' ? 'active' : ''}`;
+    allChip.dataset.filter = 'all';
+    allChip.innerHTML = '<i class="fas fa-th"></i> All Effects';
+    allChip.addEventListener('click', () => {
+        currentFilter = 'all';
+        renderFilterChips();
+        filterAndDisplayEffects();
+    });
+    filterChips.appendChild(allChip);
+
+    // Add category chips
+    effectsData.categories.forEach(category => {
+        const chip = document.createElement('button');
+        chip.className = `chip ${currentFilter === category.id ? 'active' : ''}`;
+        chip.dataset.filter = category.id;
+        chip.innerHTML = `<i class="fas ${category.icon}"></i> ${category.name}`;
         chip.addEventListener('click', () => {
-            filterChips.forEach(c => c.classList.remove('active'));
-            chip.classList.add('active');
-            currentFilter = chip.dataset.filter;
+            currentFilter = category.id;
+            renderFilterChips();
             filterAndDisplayEffects();
         });
+        filterChips.appendChild(chip);
     });
 }
 
-// ===== Code Actions =====
-function initCodeActions() {
-    // View Code buttons
-    document.querySelectorAll('.btn-code').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const targetId = btn.dataset.target;
-            const codeSnippet = document.getElementById(targetId);
-            
-            if (codeSnippet) {
-                codeSnippet.classList.toggle('active');
-                btn.innerHTML = codeSnippet.classList.contains('active') ?
-                    '<i class="fas fa-code"></i> Hide Code' :
-                    '<i class="fas fa-code"></i> View Code';
-            }
-        });
+// ===== Categories and Effects Rendering =====
+function renderCategories() {
+    categoriesContainer.innerHTML = '';
+    
+    effectsData.categories.forEach(category => {
+        const section = document.createElement('section');
+        section.id = category.id;
+        section.className = 'section';
+        
+        section.innerHTML = `
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas ${category.icon}"></i> ${category.name}</h2>
+                    <p>${category.description || 'Explore amazing CSS effects.'}</p>
+                </div>
+                <div class="effects-grid" id="${category.id}-grid"></div>
+            </div>
+        `;
+        
+        categoriesContainer.appendChild(section);
+        renderEffects(category.id);
     });
+    
+    // Store all effects for search
+    allEffects = effectsData.effects;
+}
 
-    // Copy buttons
-    document.querySelectorAll('.btn-copy').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const codeId = btn.dataset.code;
-            const codeSnippet = document.getElementById(codeId);
-            
-            if (codeSnippet) {
-                const code = codeSnippet.querySelector('code').textContent;
-                copyToClipboard(code);
-                showToast('Code copied to clipboard!');
-            }
-        });
+function renderEffects(categoryId) {
+    const effects = effectsData.effects.filter(e => e.category === categoryId);
+    const grid = document.getElementById(`${categoryId}-grid`);
+    
+    if (!grid) return;
+    
+    effects.forEach(effect => {
+        const card = createEffectCard(effect);
+        grid.appendChild(card);
     });
 }
 
+function createEffectCard(effect) {
+    const card = document.createElement('div');
+    card.className = 'effect-card';
+    card.dataset.category = effect.category;
+    card.dataset.name = effect.name.toLowerCase();
+    card.dataset.id = effect.id;
+    
+    // Determine preview type
+    let previewHTML = '';
+    switch (effect.preview) {
+        case 'box':
+            previewHTML = `<div class="demo-box ${effect.id}"><i class="fas ${effect.icon}"></i><span>${effect.name}</span></div>`;
+            break;
+        case 'text':
+            previewHTML = `<div class="demo-text ${effect.id}">${effect.name}</div>`;
+            break;
+        case 'loading':
+            previewHTML = `<div class="demo-loading ${effect.id}">${getLoadingPreview(effect.id)}</div>`;
+            break;
+        case 'button':
+            previewHTML = `<button class="btn-demo ${effect.id}"><i class="fas ${effect.icon}"></i> ${effect.name}</button>`;
+            break;
+        case 'card':
+            previewHTML = `<div class="demo-card ${effect.id}"><i class="fas ${effect.icon}"></i><span>${effect.name}</span></div>`;
+            break;
+        case 'bg':
+            previewHTML = `<div class="demo-bg ${effect.id}"><i class="fas ${effect.icon}"></i><span>${effect.name}</span></div>`;
+            break;
+        case 'border':
+            previewHTML = `<div class="demo-border ${effect.id}"><i class="fas ${effect.icon}"></i><span>${effect.name}</span></div>`;
+            break;
+        case '3d':
+            previewHTML = get3DPreview(effect.id);
+            break;
+        default:
+            previewHTML = `<div class="demo-box ${effect.id}"><i class="fas ${effect.icon}"></i><span>${effect.name}</span></div>`;
+    }
+    
+    card.innerHTML = `
+        <div class="effect-preview">
+            ${previewHTML}
+        </div>
+        <div class="effect-info">
+            <h3>${effect.name}</h3>
+            <p>${effect.description || 'CSS effect with live demonstration.'}</p>
+        </div>
+        <div class="effect-actions">
+            <button class="btn-action view-code" data-id="${effect.id}">
+                <i class="fas fa-code"></i> View Code
+            </button>
+            <button class="btn-action copy-code" data-id="${effect.id}">
+                <i class="fas fa-copy"></i> Copy
+            </button>
+        </div>
+    `;
+    
+    // Add event listeners
+    const viewBtn = card.querySelector('.view-code');
+    const copyBtn = card.querySelector('.copy-code');
+    
+    viewBtn.addEventListener('click', () => showEffectModal(effect));
+    copyBtn.addEventListener('click', () => copyEffectCode(effect));
+    
+    // Also make preview clickable
+    const preview = card.querySelector('.effect-preview');
+    preview.addEventListener('click', () => showEffectModal(effect));
+    
+    return card;
+}
+
+function getLoadingPreview(id) {
+    const previews = {
+        'spinner': '<div class="spinner-circle"></div>',
+        'dot-pulse': '<div class="dot"></div><div class="dot"></div><div class="dot"></div>',
+        'wave-loading': '<div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div>',
+        'progress-circle': '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" class="progress-ring"></circle></svg>',
+        'bounce-loading': '<div class="bounce-ball"></div>'
+    };
+    return previews[id] || '';
+}
+
+function get3DPreview(id) {
+    const previews = {
+        'card-flip-3d': '<div class="card-inner"><div class="card-front"><i class="fas fa-image"></i><span>Front</span></div><div class="card-back"><i class="fas fa-info-circle"></i><span>Back</span></div></div>',
+        'cube-3d': '<div class="cube"><div class="face front"><i class="fas fa-cube"></i></div><div class="face back"><i class="fas fa-cube"></i></div><div class="face right"><i class="fas fa-cube"></i></div><div class="face left"><i class="fas fa-cube"></i></div><div class="face top"><i class="fas fa-cube"></i></div><div class="face bottom"><i class="fas fa-cube"></i></div></div>'
+    };
+    return previews[id] || '<div class="demo-box ' + id + '"><i class="fas ' + effectsData.effects.find(e => e.id === id)?.icon + '"></i></div>';
+}
+
+// ===== Modals =====
+function initModals() {
+    closeModal.addEventListener('click', () => {
+        effectModal.classList.remove('active');
+    });
+    
+    copyModalCode.addEventListener('click', () => {
+        const code = modalCode.textContent;
+        copyToClipboard(code);
+        showToast('Code copied to clipboard!');
+    });
+    
+    // Close modal on outside click
+    effectModal.addEventListener('click', (e) => {
+        if (e.target === effectModal) {
+            effectModal.classList.remove('active');
+        }
+    });
+}
+
+function showEffectModal(effect) {
+    modalTitle.textContent = effect.name;
+    modalDescription.textContent = effect.description || 'CSS effect with live demonstration.';
+    
+    // Set preview
+    modalPreview.innerHTML = '';
+    const preview = createEffectCard(effect).querySelector('.effect-preview');
+    modalPreview.appendChild(preview.cloneNode(true));
+    
+    // Set code with formatting
+    modalCode.textContent = effect.code;
+    
+    // Apply syntax highlighting
+    highlightCodeBlock(modalCode);
+    
+    effectModal.classList.add('active');
+}
+
+function copyEffectCode(effect) {
+    copyToClipboard(effect.code);
+    showToast('Code copied to clipboard!');
+}
+
+// ===== Random Effect =====
+function initRandomEffect() {
+    randomEffectBtn.addEventListener('click', () => {
+        const randomEffect = effectsData.effects[Math.floor(Math.random() * effectsData.effects.length)];
+        showEffectModal(randomEffect);
+        
+        // Scroll to the effect's category
+        const categorySection = document.getElementById(randomEffect.category);
+        if (categorySection) {
+            categorySection.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+}
+
+// ===== Filter and Display =====
+function filterAndDisplayEffects() {
+    const allCards = document.querySelectorAll('.effect-card');
+    
+    allCards.forEach(card => {
+        const category = card.dataset.category;
+        const name = card.dataset.name || '';
+        
+        const categoryMatch = currentFilter === 'all' || category === currentFilter;
+        const searchMatch = !currentSearch || name.includes(currentSearch);
+        
+        if (categoryMatch && searchMatch) {
+            card.style.display = 'block';
+            card.classList.add('visible');
+        } else {
+            card.style.display = 'none';
+            card.classList.remove('visible');
+        }
+    });
+}
+
+// ===== Utility Functions =====
 function copyToClipboard(text) {
     navigator.clipboard.writeText(text).catch(() => {
-        // Fallback for older browsers
         const textarea = document.createElement('textarea');
         textarea.value = text;
         document.body.appendChild(textarea);
@@ -159,8 +390,7 @@ function copyToClipboard(text) {
 }
 
 function showToast(message) {
-    const toastText = toast.querySelector('span');
-    toastText.textContent = message;
+    toastMessage.textContent = message;
     toast.classList.add('show');
     
     setTimeout(() => {
@@ -168,304 +398,34 @@ function showToast(message) {
     }, 3000);
 }
 
-// ===== Scroll Animations =====
-function initScrollAnimations() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animated');
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.effect-card, .section-header, .hero-content, .hero-visual').forEach(el => {
-        el.classList.add('animate-on-scroll');
-        observer.observe(el);
-    });
-}
-
-// ===== Dynamic Content Loading =====
-function loadDynamicContent() {
-    // Load all sections dynamically
-    categories.forEach(category => {
-        if (category.id !== 'animations') { // Animations already in HTML
-            createSection(category);
-        }
-    });
-}
-
-function createSection(category) {
-    const section = document.createElement('section');
-    section.id = category.id;
-    section.className = 'section';
+function highlightCodeBlock(element) {
+    // Simple CSS syntax highlighting
+    const code = element.textContent;
+    const highlighted = code
+        .replace(/(\.[a-zA-Z][a-zA-Z0-9_-]*)/g, '<span class="token selector">$1</span>')
+        .replace(/(#\w+)/g, '<span class="token selector">$1</span>')
+        .replace(/([a-zA-Z-]+)\s*:/g, '<span class="token property">$1</span>:')
+        .replace(/(\d+px|\d+rem|\d+em|\d+%|\d+vh|\d+vw)/g, '<span class="token value">$1</span>')
+        .replace(/(@[a-zA-Z-]+)/g, '<span class="token atrule">$1</span>')
+        .replace(/(\d+deg|\d+s|\d+ms)/g, '<span class="token value">$1</span>')
+        .replace(/(\bfrom\b|\bto\b|\b0%\b|\b100%\b)/g, '<span class="token keyword">$1</span>')
+        .replace(/(\{|\}|;|:|,)/g, '<span class="token punctuation">$1</span>')
+        .replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="token comment">$1</span>');
     
-    section.innerHTML = `
-        <div class="container">
-            <div class="section-header">
-                <h2><i class="fas ${category.icon}"></i> ${category.name}</h2>
-                <p>${category.description}</p>
-            </div>
-            <div class="effects-grid" id="${category.id}-grid"></div>
-        </div>
-    `;
-    
-    dynamicContent.appendChild(section);
-    renderEffects(category.id);
+    element.innerHTML = highlighted;
 }
-
-function renderEffects(categoryId) {
-    const effects = effectsData[categoryId];
-    const grid = document.getElementById(`${categoryId}-grid`);
-    
-    if (!effects || !grid) return;
-
-    effects.forEach(effect => {
-        const effectCard = createEffectCard(effect, categoryId);
-        grid.appendChild(effectCard);
-    });
-}
-
-function createEffectCard(effect, categoryId) {
-    const card = document.createElement('div');
-    card.className = 'effect-card';
-    card.dataset.category = categoryId;
-    card.dataset.name = effect.name.toLowerCase();
-    card.dataset.description = effect.description.toLowerCase();
-
-    // Determine preview content based on effect type
-    let previewContent = '';
-    
-    if (effect.is3d) {
-        // 3D effects
-        if (effect.id === 'card-flip-3d') {
-            previewContent = `
-                <div class="demo-3d card-flip-3d">
-                    <div class="card-inner">
-                        <div class="card-front">
-                            <i class="fas fa-image"></i>
-                            <span>Front</span>
-                        </div>
-                        <div class="card-back">
-                            <i class="fas fa-info-circle"></i>
-                            <span>Back</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-        } else if (effect.id === 'cube-3d') {
-            previewContent = `
-                <div class="demo-3d cube-3d">
-                    <div class="cube">
-                        <div class="face front"><i class="fas fa-cube"></i></div>
-                        <div class="face back"><i class="fas fa-cube"></i></div>
-                        <div class="face right"><i class="fas fa-cube"></i></div>
-                        <div class="face left"><i class="fas fa-cube"></i></div>
-                        <div class="face top"><i class="fas fa-cube"></i></div>
-                        <div class="face bottom"><i class="fas fa-cube"></i></div>
-                    </div>
-                </div>
-            `;
-        } else {
-            previewContent = `
-                <div class="demo-box ${effect.id}">
-                    <i class="fas ${effect.icon}"></i>
-                    <span>${effect.label}</span>
-                </div>
-            `;
-        }
-    } else if (effect.isText) {
-        // Text effects
-        previewContent = `
-            <div class="demo-text ${effect.id}">
-                ${effect.label}
-            </div>
-        `;
-    } else if (effect.isLoading) {
-        // Loading effects
-        if (effect.id === 'spinner') {
-            previewContent = `
-                <div class="demo-loading spinner">
-                    <div class="spinner-circle"></div>
-                </div>
-            `;
-        } else if (effect.id === 'dot-pulse') {
-            previewContent = `
-                <div class="demo-loading dot-pulse">
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                </div>
-            `;
-        } else if (effect.id === 'wave-loading') {
-            previewContent = `
-                <div class="demo-loading wave-loading">
-                    <div class="wave"></div>
-                    <div class="wave"></div>
-                    <div class="wave"></div>
-                    <div class="wave"></div>
-                    <div class="wave"></div>
-                </div>
-            `;
-        } else if (effect.id === 'progress-circle') {
-            previewContent = `
-                <div class="demo-loading progress-circle">
-                    <svg viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="45" class="progress-ring"></circle>
-                    </svg>
-                </div>
-            `;
-        } else if (effect.id === 'bounce-loading') {
-            previewContent = `
-                <div class="demo-loading bounce-loading">
-                    <div class="bounce-ball"></div>
-                </div>
-            `;
-        } else if (effect.id === 'rotate-loading') {
-            previewContent = `
-                <div class="demo-loading rotate-loading">
-                    <div class="rotate-square"></div>
-                </div>
-            `;
-        } else {
-            previewContent = `
-                <div class="demo-box ${effect.id}">
-                    <i class="fas ${effect.icon}"></i>
-                    <span>${effect.label}</span>
-                </div>
-            `;
-        }
-    } else {
-        // Default demo box
-        previewContent = `
-            <div class="demo-box ${effect.id}">
-                <i class="fas ${effect.icon}"></i>
-                <span>${effect.label}</span>
-            </div>
-        `;
-    }
-
-    card.innerHTML = `
-        <div class="effect-preview">
-            ${previewContent}
-        </div>
-        <div class="effect-info">
-            <h3>${effect.name}</h3>
-            <p>${effect.description}</p>
-        </div>
-        <div class="effect-actions">
-            <button class="btn-code" data-target="${effect.id}-code">
-                <i class="fas fa-code"></i> View Code
-            </button>
-            <button class="btn-copy" data-code="${effect.id}-code">
-                <i class="fas fa-copy"></i> Copy
-            </button>
-        </div>
-        <div class="code-snippet" id="${effect.id}-code">
-            <pre><code class="language-css">${formatCode(effect.code)}</code></pre>
-        </div>
-    `;
-
-    // Initialize code actions for this card
-    const codeBtn = card.querySelector('.btn-code');
-    const copyBtn = card.querySelector('.btn-copy');
-    
-    codeBtn.addEventListener('click', () => {
-        const targetId = codeBtn.dataset.target;
-        const codeSnippet = document.getElementById(targetId);
-        
-        if (codeSnippet) {
-            codeSnippet.classList.toggle('active');
-            codeBtn.innerHTML = codeSnippet.classList.contains('active') ?
-                '<i class="fas fa-code"></i> Hide Code' :
-                '<i class="fas fa-code"></i> View Code';
-        }
-    });
-
-    copyBtn.addEventListener('click', () => {
-        const codeId = copyBtn.dataset.code;
-        const codeSnippet = document.getElementById(codeId);
-        
-        if (codeSnippet) {
-            const code = codeSnippet.querySelector('code').textContent;
-            copyToClipboard(code);
-            showToast('Code copied to clipboard!');
-        }
-    });
-
-    return card;
-}
-
-function formatCode(code) {
-    // Simple code formatting - preserve newlines and indentation
-    return code;
-}
-
-// ===== Filter and Search =====
-function filterAndDisplayEffects() {
-    const allCards = document.querySelectorAll('.effect-card');
-    
-    allCards.forEach(card => {
-        const category = card.dataset.category;
-        const name = card.dataset.name || '';
-        const description = card.dataset.description || '';
-        
-        // Filter by category
-        const categoryMatch = currentFilter === 'all' || category === currentFilter;
-        
-        // Filter by search
-        const searchMatch = !currentSearch || 
-                          name.includes(currentSearch) || 
-                          description.includes(currentSearch);
-        
-        if (categoryMatch && searchMatch) {
-            card.style.display = 'block';
-            card.classList.add('animate-on-scroll');
-        } else {
-            card.style.display = 'none';
-        }
-    });
-}
-
-// ===== Utility Functions =====
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
-
-// Add debounced scroll handler for performance
-const debouncedScroll = debounce(() => {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animated');
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.effect-card:not(.animated)').forEach(el => {
-        observer.observe(el);
-    });
-}, 100);
-
-window.addEventListener('scroll', debouncedScroll);
 
 // ===== Export for testing =====
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         initTheme,
-        initNavigation,
         initSearch,
         initFilters,
-        initCodeActions,
+        initModals,
+        renderCategories,
+        renderFilterChips,
+        filterAndDisplayEffects,
         copyToClipboard,
-        showToast,
-        filterAndDisplayEffects
+        showToast
     };
 }
