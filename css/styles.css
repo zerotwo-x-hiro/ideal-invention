@@ -1098,10 +1098,6 @@ body.dark-mode .toast {
     .hero-buttons {
         justify-content: center;
     }
-    
-    .nav {
-        display: none;
-    }
 }
 
 @media (max-width: 768px) {
@@ -1259,5 +1255,80 @@ body.dark-mode .toast {
     
     .effect-card {
         break-inside: avoid;
+    }
+}
+
+/* ===== Fixed Navbar for All Screens ===== */
+
+/* Make nav visible and scrollable on all screens */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0 10px;
+}
+
+.nav::-webkit-scrollbar {
+    display: none;
+}
+
+/* Ensure nav links are properly styled */
+.nav-link {
+    text-decoration: none;
+    color: var(--gray);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color var(--transition-fast);
+    position: relative;
+    white-space: nowrap;
+    padding: 8px 12px;
+    flex-shrink: 0;
+}
+
+/* Fix the old media query that was hiding nav */
+@media (max-width: 1200px) {
+    .nav {
+        overflow-x: auto;
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header .container {
+        gap: 10px;
+    }
+    
+    .nav {
+        overflow-x: auto;
+        padding: 0 5px;
+    }
+    
+    .nav-link {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+    
+    .header-actions {
+        gap: 5px;
+    }
+    
+    .theme-toggle,
+    .search-icon {
+        padding: 6px 10px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-link {
+        padding: 4px 8px;
+        font-size: 0.8rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.2rem;
     }
 }
