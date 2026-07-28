@@ -1,0 +1,824 @@
+/* ===== CSS Effects Library - Effect Styles ===== */
+
+/* ===== Animations ===== */
+
+/* Bounce Animation */
+.bounce-animation {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-30px);
+    }
+    60% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Pulse Animation */
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Spin Animation */
+.spin-animation {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Fade In Animation */
+.fade-in-animation {
+    animation: fadeIn 1s ease-in forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide In Animation */
+.slide-in-animation {
+    animation: slideIn 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Shake Animation */
+.shake-animation {
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    20%, 60% {
+        transform: translateX(-5px);
+    }
+    40%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+/* ===== Transitions ===== */
+
+/* Color Transition */
+.color-transition {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: all 0.3s ease;
+}
+
+.color-transition:hover {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    transform: scale(1.05);
+}
+
+/* Scale Transition */
+.scale-transition {
+    transition: transform 0.3s ease;
+}
+
+.scale-transition:hover {
+    transform: scale(1.1);
+}
+
+/* Rotate Transition */
+.rotate-transition {
+    transition: transform 0.3s ease;
+}
+
+.rotate-transition:hover {
+    transform: rotate(15deg);
+}
+
+/* Shadow Transition */
+.shadow-transition {
+    transition: box-shadow 0.3s ease;
+}
+
+.shadow-transition:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Border Transition */
+.border-transition {
+    border: 2px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.border-transition:hover {
+    border: 2px solid #f5576c;
+    border-width: 3px;
+}
+
+/* Opacity Transition */
+.opacity-transition {
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.opacity-transition:hover {
+    opacity: 1;
+}
+
+/* ===== Hover Effects ===== */
+
+/* Lift Effect */
+.lift-effect {
+    transition: all 0.3s ease;
+}
+
+.lift-effect:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Tilt Effect */
+.tilt-effect {
+    transition: transform 0.3s ease;
+}
+
+.tilt-effect:hover {
+    transform: rotate(5deg);
+}
+
+/* Glow Effect */
+.glow-effect {
+    transition: all 0.3s ease;
+}
+
+.glow-effect:hover {
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+    transform: scale(1.05);
+}
+
+/* Ripple Effect */
+.ripple-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-effect::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.ripple-effect:hover::after {
+    width: 200px;
+    height: 200px;
+}
+
+/* Flip Effect */
+.flip-effect {
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+.flip-effect:hover {
+    transform: rotateY(180deg);
+}
+
+/* Underline Effect */
+.underline-effect {
+    position: relative;
+    display: inline-block;
+}
+
+.underline-effect::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #667eea;
+    transition: width 0.3s ease;
+}
+
+.underline-effect:hover::after {
+    width: 100%;
+}
+
+/* ===== 3D Effects ===== */
+
+/* Card Flip 3D */
+.card-flip-3d {
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card-flip-3d:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: var(--radius-md);
+    color: white;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+}
+
+/* 3D Hover */
+.hover-3d {
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.hover-3d:hover {
+    transform: translateZ(10px) rotateX(5deg) rotateY(5deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 3D Button */
+.button-3d {
+    background: linear-gradient(145deg, #667eea, #5a6fd8);
+    transition: all 0.3s ease;
+    transform: translateZ(0);
+}
+
+.button-3d:hover {
+    background: linear-gradient(145deg, #764ba2, #667eea);
+    transform: translateY(-2px) translateZ(5px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.button-3d:active {
+    transform: translateY(1px) translateZ(0);
+}
+
+/* 3D Cube */
+.cube-3d {
+    perspective: 1000px;
+}
+
+.cube {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    transform-style: preserve-3d;
+    animation: rotateCube 10s infinite linear;
+}
+
+.face {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 2px solid #667eea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    font-size: 1.2rem;
+}
+
+.face.front  { transform: translateZ(40px); }
+.face.back   { transform: translateZ(-40px) rotateY(180deg); }
+.face.right  { transform: translateX(40px) rotateY(90deg); }
+.face.left   { transform: translateX(-40px) rotateY(-90deg); }
+.face.top    { transform: translateY(-40px) rotateX(90deg); }
+.face.bottom { transform: translateY(40px) rotateX(-90deg); }
+
+@keyframes rotateCube {
+    from { transform: rotateX(0deg) rotateY(0deg); }
+    to { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* 3D Perspective */
+.perspective-3d {
+    transition: transform 0.3s ease;
+}
+
+.perspective-3d:hover {
+    transform: perspective(500px) scale(1.1) rotateX(5deg);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* 3D Floating */
+.floating-3d {
+    animation: float3d 3s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+@keyframes float3d {
+    0%, 100% {
+        transform: translateY(0) translateZ(0);
+    }
+    50% {
+        transform: translateY(-10px) translateZ(10px);
+    }
+}
+
+/* ===== Text Effects ===== */
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+/* Typing Effect */
+.typing-text {
+    overflow: hidden;
+    border-right: 2px solid #667eea;
+    white-space: nowrap;
+    animation: typing 3s steps(15) infinite;
+}
+
+.typing-content {
+    display: inline-block;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* Neon Text */
+.neon-text {
+    color: #0ff;
+    text-shadow: 
+        0 0 5px #0ff,
+        0 0 10px #0ff,
+        0 0 20px #0ff,
+        0 0 40px #0ff;
+    font-weight: 700;
+    animation: neon 1.5s infinite alternate;
+}
+
+@keyframes neon {
+    from {
+        text-shadow: 
+            0 0 5px #0ff,
+            0 0 10px #0ff;
+    }
+    to {
+        text-shadow: 
+            0 0 10px #0ff,
+            0 0 20px #0ff,
+            0 0 30px #0ff,
+            0 0 40px #0ff;
+    }
+}
+
+/* 3D Text */
+.text-3d {
+    color: #667eea;
+    text-shadow: 
+        1px 1px 0 #5a6fd8,
+        2px 2px 0 #4d5bc2,
+        3px 3px 0 #3f4ba8;
+    font-weight: 700;
+    font-size: 2.5rem;
+}
+
+/* Hover Underline */
+.hover-underline {
+    position: relative;
+    display: inline-block;
+    font-weight: 600;
+}
+
+.hover-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.3s ease;
+}
+
+.hover-underline:hover::after {
+    width: 100%;
+}
+
+/* Shine Text */
+.shine-text {
+    background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shine 3s linear infinite;
+    font-weight: 700;
+}
+
+@keyframes shine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* ===== Loading Effects ===== */
+
+/* Spinner */
+.spinner {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner-circle {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(102, 126, 234, 0.2);
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Dot Pulse */
+.dot-pulse {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #667eea;
+    border-radius: 50%;
+    animation: dotPulse 1.4s infinite ease-in-out;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes dotPulse {
+    0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Wave Loading */
+.wave-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.wave {
+    width: 4px;
+    height: 20px;
+    background: #667eea;
+    border-radius: 2px;
+    animation: wave 1s infinite ease-in-out;
+}
+
+.wave:nth-child(1) { animation-delay: -0.4s; height: 10px; }
+.wave:nth-child(2) { animation-delay: -0.3s; height: 15px; }
+.wave:nth-child(3) { animation-delay: -0.2s; height: 20px; }
+.wave:nth-child(4) { animation-delay: -0.1s; height: 15px; }
+.wave:nth-child(5) { animation-delay: 0s; height: 10px; }
+
+@keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Progress Circle */
+.progress-circle {
+    width: 60px;
+    height: 60px;
+}
+
+.progress-ring {
+    fill: none;
+    stroke: #667eea;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    animation: progress 2s linear infinite;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+}
+
+@keyframes progress {
+    0% { stroke-dashoffset: 283; }
+    100% { stroke-dashoffset: 0; }
+}
+
+/* Bounce Loading */
+.bounce-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bounce-ball {
+    width: 20px;
+    height: 20px;
+    background: #667eea;
+    border-radius: 50%;
+    animation: bounceLoading 1s infinite;
+}
+
+@keyframes bounceLoading {
+    0%, 100% {
+        transform: translateY(0);
+        animation-timing-function: ease-in;
+    }
+    50% {
+        transform: translateY(-30px);
+        animation-timing-function: ease-out;
+    }
+}
+
+/* Rotate Loading */
+.rotate-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rotate-square {
+    width: 30px;
+    height: 30px;
+    background: #667eea;
+    animation: rotateSquare 1.5s infinite;
+}
+
+@keyframes rotateSquare {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(0.5); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ===== Additional Effects ===== */
+
+/* Glow Border */
+.glow-border {
+    position: relative;
+    border: 2px solid #667eea;
+    border-radius: var(--radius-md);
+}
+
+.glow-border::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #667eea);
+    background-size: 400% 400%;
+    border-radius: var(--radius-md);
+    z-index: -1;
+    animation: glowBorder 3s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.glow-border:hover::before {
+    opacity: 1;
+}
+
+@keyframes glowBorder {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Morphing Background */
+.morph-bg {
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+    background-size: 400% 400%;
+    animation: morphBg 15s ease infinite;
+}
+
+@keyframes morphBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Particle Effect */
+.particle-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.particle-effect::before,
+.particle-effect::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #667eea;
+    border-radius: 50%;
+    opacity: 0;
+    animation: particle 3s infinite;
+}
+
+.particle-effect::before {
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.particle-effect::after {
+    bottom: 20%;
+    right: 20%;
+    animation-delay: 1.5s;
+}
+
+@keyframes particle {
+    0% {
+        opacity: 0;
+        transform: scale(0) translate(0, 0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) translate(20px, 20px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) translate(40px, 40px);
+    }
+}
+
+/* Shimmer Effect */
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Gradient Border */
+.gradient-border {
+    position: relative;
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 3px;
+}
+
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #667eea);
+    background-size: 400% 400%;
+    border-radius: var(--radius-md);
+    z-index: -1;
+    animation: gradientBorder 5s linear infinite;
+    filter: blur(1px);
+}
+
+@keyframes gradientBorder {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 768px) {
+    .demo-box {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .demo-text {
+        font-size: 1.2rem;
+    }
+    
+    .gradient-text,
+    .neon-text,
+    .text-3d,
+    .shine-text {
+        font-size: 1.5rem;
+    }
+    
+    .cube {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .face {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .face.front  { transform: translateZ(30px); }
+    .face.back   { transform: translateZ(-30px) rotateY(180deg); }
+    .face.right  { transform: translateX(30px) rotateY(90deg); }
+    .face.left   { transform: translateX(-30px) rotateY(-90deg); }
+    .face.top    { transform: translateY(-30px) rotateX(90deg); }
+    .face.bottom { transform: translateY(30px) rotateX(-90deg); }
+}
+
+@media (max-width: 480px) {
+    .demo-box {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .demo-box i {
+        font-size: 1.5rem;
+    }
+    
+    .demo-box span {
+        font-size: 0.75rem;
+    }
+}

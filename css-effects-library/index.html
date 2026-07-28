@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Effects Library - Interactive Demonstrations</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-magic"></i>
+                <h1>CSS Effects Library</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#animations" class="nav-link">Animations</a>
+                <a href="#transitions" class="nav-link">Transitions</a>
+                <a href="#hover-effects" class="nav-link">Hover Effects</a>
+                <a href="#3d-effects" class="nav-link">3D Effects</a>
+                <a href="#text-effects" class="nav-link">Text Effects</a>
+                <a href="#loading-effects" class="nav-link">Loading</a>
+            </nav>
+            <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Interactive CSS Effects Collection</h2>
+                    <p class="hero-description">
+                        A comprehensive library of modern CSS effects with live demonstrations and ready-to-use code snippets.
+                        Copy, paste, and implement stunning visual effects in your projects.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Effects</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">6</span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Pure CSS</span>
+                        </div>
+                    </div>
+                    <a href="#animations" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Explore Effects
+                    </a>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-cards">
+                        <div class="floating-card card-1">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="floating-card card-4">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animations Section -->
+        <section id="animations" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-play-circle"></i> Animations</h2>
+                    <p>Smooth and engaging animations that bring your elements to life.</p>
+                </div>
+                
+                <div class="effects-grid">
+                    <!-- Bounce Animation -->
+                    <div class="effect-card" data-category="animations">
+                        <div class="effect-preview">
+                            <div class="demo-box bounce-animation">
+                                <i class="fas fa-basketball-ball"></i>
+                                <span>Bounce</span>
+                            </div>
+                        </div>
+                        <div class="effect-info">
+                            <h3>Bounce Animation</h3>
+                            <p>Create a playful bouncing effect for attention-grabbing elements.</p>
+                        </div>
+                        <div class="effect-actions">
+                            <button class="btn-code" data-target="bounce-code">
+                                <i class="fas fa-code"></i> View Code
+                            </button>
+                            <button class="btn-copy" data-code="bounce-code">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-snippet" id="bounce-code">
+<pre><code class="language-css">.bounce-animation {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-30px);
+    }
+    60% {
+        transform: translateY(-15px);
+    }
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Pulse Animation -->
+                    <div class="effect-card" data-category="animations">
+                        <div class="effect-preview">
+                            <div class="demo-box pulse-animation">
+                                <i class="fas fa-heartbeat"></i>
+                                <span>Pulse</span>
+                            </div>
+                        </div>
+                        <div class="effect-info">
+                            <h3>Pulse Animation</h3>
+                            <p>Create a gentle pulsing effect for subtle attention.</p>
+                        </div>
+                        <div class="effect-actions">
+                            <button class="btn-code" data-target="pulse-code">
+                                <i class="fas fa-code"></i> View Code
+                            </button>
+                            <button class="btn-copy" data-code="pulse-code">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-snippet" id="pulse-code">
+<pre><code class="language-css">.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Spin Animation -->
+                    <div class="effect-card" data-category="animations">
+                        <div class="effect-preview">
+                            <div class="demo-box spin-animation">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Spin</span>
+                            </div>
+                        </div>
+                        <div class="effect-info">
+                            <h3>Spin Animation</h3>
+                            <p>Create continuous rotation for loading indicators or decorative elements.</p>
+                        </div>
+                        <div class="effect-actions">
+                            <button class="btn-code" data-target="spin-code">
+                                <i class="fas fa-code"></i> View Code
+                            </button>
+                            <button class="btn-copy" data-code="spin-code">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <div class="code-snippet" id="spin-code">
+<pre><code class="language-css">.spin-animation {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- More sections will be included via JavaScript -->
+        <div id="dynamic-content"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-magic"></i>
+                    <h3>CSS Effects Library</h3>
+                </div>
+                <p>Created with <i class="fas fa-heart"></i> and CSS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span>Code copied to clipboard!</span>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/effects-data.js"></script>
+</body>
+</html>
